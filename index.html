@@ -1,41 +1,130 @@
- createStars() {
-    const fragment = document.createDocumentFragment();
 
-    for (let i = 0; i < 40; i++) {
-        const star = document.createElement("div");
-        star.className = "star";
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jayanth.exe 💀</title>
+<style>
+* { box-sizing: border-box; }
 
-        const size = Math.random() * 3 + 1;
-
-        star.style.width = size + "px";
-        star.style.height = size + "px";
-        star.style.left = Math.random() * 100 + "vw";
-        star.style.top = Math.random() * 100 + "vh";
-        star.style.animationDelay = Math.random() * 3 + "s";
-
-        fragment.appendChild(star);
-    }
-
-    document.body.appendChild(fragment);
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    color: white;
+    background: radial-gradient(circle, #202020, #050505);
+    text-align: center;
 }
 
-createStars();
+.card {
+    width: 90%;
+    max-width: 390px;
+    padding: 28px;
+    border: 1px solid #00ff99;
+    border-radius: 20px;
+    background: #101010;
+    box-shadow: 0 0 25px #00ff9955;
+}
 
-// Heart burst when tapping or clicking
-document.addEventListener("click", (event) => {
-    if (event.target.closest(".open-btn")) return;
+h1 { color: #00ff99; }
 
-    const burst = document.createElement("div");
-    burst.className = "click-burst";
-    burst.textContent = "💖";
-    burst.style.left = event.clientX + "px";
-    burst.style.top = event.clientY + "px";
+.name {
+    font-size: 32px;
+    font-weight: bold;
+    margin: 20px 0;
+}
 
-    document.body.appendChild(burst);
+.bar {
+    height: 12px;
+    background: #333;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 20px 0;
+}
 
-    setTimeout(() => burst.remove(), 900);
-});
+#progress {
+    height: 100%;
+    width: 0%;
+    background: #00ff99;
+    transition: width 2s;
+}
+
+button {
+    padding: 14px 22px;
+    border: none;
+    border-radius: 10px;
+    background: #00ff99;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+#result {
+    margin-top: 20px;
+    line-height: 1.7;
+    font-size: 17px;
+}
+.small { color: #aaa; font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="card">
+    <h1>⚠️ SYSTEM SCANNER</h1>
+    <p>Subject detected:</p>
+    <div class="name">JAYANTH 🤡</div>
+    <p>Analyzing personality...</p>
+
+    <div class="bar">
+        <div id="progress"></div>
+    </div>
+
+    <p id="status">System ready. Awaiting permission.</p>
+
+    <button onclick="scan()">SCAN JAYANTH 💀</button>
+
+    <div id="result"></div>
+    <p class="small">100% unofficial 😂 | Just a prank</p>
+</div>
+
+<script>
+function scan() {
+    const button = document.querySelector("button");
+    const progress = document.getElementById("progress");
+    const status = document.getElementById("status");
+    const result = document.getElementById("result");
+
+    button.disabled = true;
+    progress.style.width = "0%";
+    result.innerHTML = "";
+    status.textContent = "Scanning Jayanth's personality...";
+
+    setTimeout(() => progress.style.width = "35%", 100);
+    setTimeout(() => status.textContent = "Checking attitude levels... 🤨", 700);
+    setTimeout(() => progress.style.width = "70%", 1200);
+    setTimeout(() => status.textContent = "Searching for common sense... 🔍", 1700);
+
+    setTimeout(() => {
+        progress.style.width = "100%";
+        status.textContent = "SCAN COMPLETE 🚨";
+
+        result.innerHTML = `
+            🧠 Brain: Trial version expired<br>
+            😎 Attitude: Premium subscription<br>
+            ❤️ Love life: 404 Not Found<br>
+            🗣️ Overacting: Unlimited plan<br><br>
+            <strong style="color:#00ff99">
+            FINAL RESULT: JAYANTH IS A LIMITED EDITION CLOWN 🤡
+            </strong>
+        `;
+
+        button.disabled = false;
+        button.textContent = "SCAN AGAIN 😂";
+    }, 2600);
+}
 </script>
-
 </body>
 </html>

@@ -1,40 +1,147 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Have a Great Life</title>
-    <style>
-        body {
-            margin: 0;
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
-            font-family: Arial, sans-serif;
-        }
-
-        h1 {
-            font-size: clamp(40px, 8vw, 80px);
-            color: white;
-            text-align: center;
-            letter-spacing: 3px;
-            text-shadow: 0 0 15px #a78bfa,
-                         0 0 35px #818cf8;
-            animation: glow 2s infinite alternate;
-        }
-
-        @keyframes glow {
-            from {
-                text-shadow: 0 0 10px #a78bfa;
-            }
-            to {
-                text-shadow: 0 0 30px #c084fc,
-                             0 0 60px #818cf8;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hello, Shweta</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300&family=Outfit:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#06081a;--moon:#f3ecdc;--gold:#e9b872;--rose:#e58a9b;--mist:#9aa3c7}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--ink);color:var(--moon);overflow:hidden;font-family:'Outfit',system-ui,sans-serif;font-weight:300}
+.glow{position:fixed;inset:0;background:
+ radial-gradient(60% 50% at 20% 25%,rgba(229,138,155,.16),transparent 70%),
+ radial-gradient(55% 50% at 80% 75%,rgba(233,184,114,.14),transparent 70%),
+ radial-gradient(70% 60% at 50% 50%,rgba(60,70,160,.18),transparent 75%);animation:breathe 14s ease-in-out infinite alternate}
+@keyframes breathe{to{transform:scale(1.15) rotate(3deg)}}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.stage{position:fixed;inset:0;display:grid;place-items:center;padding:24px;perspective:900px}
+.scene{position:absolute;max-width:640px;text-align:center;padding:0 8px;opacity:0;pointer-events:none;
+ transform:translateZ(-300px) scale(.9);filter:blur(10px);transition:all 1.6s cubic-bezier(.2,.7,.2,1)}
+.scene.on{opacity:1;pointer-events:auto;transform:translateZ(0) scale(1);filter:none}
+.scene.out{opacity:0;transform:translateZ(260px) scale(1.12);filter:blur(12px)}
+h1,h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;line-height:1.08}
+h1{font-size:clamp(3rem,13vw,7rem);letter-spacing:.02em}
+h2{font-size:clamp(2rem,7vw,3.6rem)}
+h1 span{display:inline-block;opacity:0;transform:translateY(40px) rotateX(-70deg);}
+.scene.on h1 span{animation:rise 1.4s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i)*.09s + .5s)}
+@keyframes rise{to{opacity:1;transform:none}}
+p{margin-top:1.1rem;font-size:clamp(1rem,3.8vw,1.2rem);line-height:1.7;color:var(--mist)}
+em{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;color:var(--gold);font-size:1.15em}
+.soft{color:var(--rose)}
+.card{margin:1.6rem auto 0;max-width:420px;padding:1.6rem 1.4rem;border-radius:22px;
+ background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.02));
+ border:1px solid rgba(243,236,220,.16);backdrop-filter:blur(8px);transform-style:preserve-3d;transition:transform .2s;
+ box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.card p{margin:0;color:var(--moon)}
+.btn{margin-top:1.2rem;display:inline-block;font:inherit;color:var(--ink);background:var(--gold);border:0;border-radius:99px;padding:.8rem 1.6rem;cursor:pointer;transform:translateZ(40px)}
+.btn:focus-visible,.dot:focus-visible{outline:2px solid var(--moon);outline-offset:3px}
+#reply{margin-top:.9rem;opacity:0;max-height:0;overflow:hidden;transition:all 1s}
+#reply.show{opacity:1;max-height:200px}
+nav{position:fixed;bottom:max(22px,env(safe-area-inset-bottom));left:0;right:0;display:flex;justify-content:center;gap:12px}
+.dot{width:9px;height:9px;border-radius:50%;border:0;background:rgba(243,236,220,.25);cursor:pointer;padding:0;transition:.6s}
+.dot.on{background:var(--gold);transform:scale(1.5)}
+.hint{position:fixed;top:max(18px,env(safe-area-inset-top));width:100%;text-align:center;font-size:.8rem;color:var(--mist);opacity:.7}
+@media (prefers-reduced-motion:reduce){.glow{animation:none}.scene{transition:opacity 1s}.scene.on h1 span{animation-duration:.01s}}
+</style>
 </head>
 <body>
-    <h1>Have a Great Life</h1>
+<div class="glow"></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="hint">tap anywhere to move on</div>
+
+<main class="stage" id="stage">
+ <section class="scene">
+  <h1 aria-label="Hello, Shweta"><span style="--i:0">H</span><span style="--i:1">e</span><span style="--i:2">l</span><span style="--i:3">l</span><span style="--i:4">o</span><br><span style="--i:6">S</span><span style="--i:7">h</span><span style="--i:8">w</span><span style="--i:9">e</span><span style="--i:10">t</span><span style="--i:11">a</span></h1>
+  <p>This page was made only for you.<br>Give it a minute &mdash; it's a slow, quiet one.</p>
+ </section>
+
+ <section class="scene">
+  <h2>Shweta Kumari.</h2>
+  <p>From <em>Bihar</em>, where Patna has been a city of scholars for more than two thousand years. Studying BCA at <em>Patna College</em> &mdash; writing the logic that tomorrow will run on.</p>
+ </section>
+
+ <section class="scene">
+  <h2>And this is me.</h2>
+  <p>I'm <em>Yashavanth</em>, an engineering student from <em>Karnataka</em>. Different states, different languages, different mornings &mdash; and still, two students who like building things out of code.</p>
+ </section>
+
+ <section class="scene">
+  <h2>Before anything else.</h2>
+  <p>This is only a hello. <span class="soft">No pressure, no expectations, no obligation to reply.</span> You can close this tab at any moment and nothing changes. Your comfort matters more than my message.</p>
+ </section>
+
+ <section class="scene">
+  <h2>If you feel like it&hellip;</h2>
+  <div class="card" id="card">
+   <p>Tell me one thing you love about Patna, and one thing you're building in your BCA. I'd genuinely like to know.</p>
+   <button class="btn" id="yes">Maybe I will</button>
+   <p id="reply">That's kind of you. And if you don't, that's completely okay too. Have a lovely day, Shweta.<br><br>&mdash; Yashavanth</p>
+  </div>
+ </section>
+</main>
+
+<nav id="dots"></nav>
+
+<script>
+(function(){
+ /* ---------- endless 3D starfield (fly-through) ---------- */
+ var c=document.getElementById('sky'),x=c.getContext('2d'),W,H,D=Math.min(window.devicePixelRatio||1,2);
+ var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var N=420,S=[],speed=reduce?.4:2.2,tx=0,ty=0,cx=0,cy=0,hues=[40,340,220,45];
+ function size(){W=c.width=innerWidth*D;H=c.height=innerHeight*D}
+ function star(z){return{x:(Math.random()-.5)*3000,y:(Math.random()-.5)*3000,z:z||Math.random()*1500+1,h:hues[Math.random()*4|0]}}
+ size();addEventListener('resize',size);
+ for(var i=0;i<N;i++)S.push(star());
+ function move(e){var p=e.touches?e.touches[0]:e;tx=(p.clientX/innerWidth-.5)*2;ty=(p.clientY/innerHeight-.5)*2}
+ addEventListener('mousemove',move);addEventListener('touchmove',move,{passive:true});
+ addEventListener('deviceorientation',function(e){if(e.gamma!=null){tx=Math.max(-1,Math.min(1,e.gamma/30));ty=Math.max(-1,Math.min(1,(e.beta-45)/30))}});
+ function frame(){
+  x.fillStyle='rgba(6,8,26,.32)';x.fillRect(0,0,W,H);
+  cx+=(tx-cx)*.04;cy+=(ty-cy)*.04;
+  var f=Math.min(W,H)*.9;
+  for(var i=0;i<N;i++){
+   var s=S[i],pz=s.z;s.z-=speed;
+   if(s.z<=1){S[i]=star(1500);continue}
+   var k=f/s.z,sx=W/2+(s.x-cx*500)*k/ (W>H?1:1.2),sy=H/2+(s.y-cy*500)*k;
+   var px=W/2+(s.x-cx*500)*f/pz,py=H/2+(s.y-cy*500)*f/pz;
+   if(sx<0||sx>W||sy<0||sy>H){S[i]=star(1500);continue}
+   var a=1-s.z/1500;x.strokeStyle='hsla('+s.h+',70%,'+(70+a*25)+'%,'+a+')';
+   x.lineWidth=(a*2.2+.3)*D;x.beginPath();x.moveTo(px,py);x.lineTo(sx,sy);x.stroke();
+  }
+  requestAnimationFrame(frame);
+ }
+ frame();
+
+ /* ---------- endless looping scenes ---------- */
+ var sc=[].slice.call(document.querySelectorAll('.scene')),dots=document.getElementById('dots'),cur=-1,timer,hold=7000;
+ sc.forEach(function(_,i){var b=document.createElement('button');b.className='dot';b.setAttribute('aria-label','Scene '+(i+1));
+  b.onclick=function(e){e.stopPropagation();go(i)};dots.appendChild(b)});
+ function go(n){
+  n=(n+sc.length)%sc.length;
+  if(cur>=0){var o=sc[cur];o.classList.remove('on');o.classList.add('out');setTimeout(function(){o.classList.remove('out')},1700)}
+  cur=n;sc[n].classList.add('on');
+  [].forEach.call(dots.children,function(d,j){d.classList.toggle('on',j===n)});
+  speed=reduce?.4:6;setTimeout(function(){speed=reduce?.4:2.2},900);
+  clearTimeout(timer);
+  /* last scene waits longer so she can read and decide in her own time */
+  timer=setTimeout(function(){go(cur+1)},n===sc.length-1?16000:hold);
+ }
+ document.getElementById('stage').addEventListener('click',function(e){
+  if(e.target.closest('.card'))return;go(cur+1)});
+ go(0);
+
+ /* ---------- 3D tilt card ---------- */
+ var card=document.getElementById('card');
+ addEventListener('pointermove',function(e){
+  var r=card.getBoundingClientRect(),dx=(e.clientX-(r.left+r.width/2))/innerWidth,dy=(e.clientY-(r.top+r.height/2))/innerHeight;
+  if(!reduce)card.style.transform='rotateY('+dx*28+'deg) rotateX('+(-dy*28)+'deg)';
+ });
+ document.getElementById('yes').onclick=function(){
+  document.getElementById('reply').classList.add('show');this.style.display='none';
+  clearTimeout(timer);
+ };
+})();
+</script>
 </body>
 </html>

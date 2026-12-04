@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#03030c">
-<title>Across the Universe — For Dhananjaya</title>
+<title>Noor — A Universe Made Just For You</title>
 <style>
-:root{--pink:#ffabc8;--gold:#ffe0a3;--ice:#b9e7ff;--ink:#03030c}
+:root{--pink:#ffabc8;--gold:#ffe0a3;--ice:#b9e7ff;--ink:#03030c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px);background:var(--ink)}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
 body{margin:0;background:var(--ink);color:#fff8f4;font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
 #space{position:fixed;inset:0;width:100%;height:100%;z-index:-5}
 .nebula{position:fixed;inset:-20%;z-index:-4;pointer-events:none;background:
@@ -18,7 +18,7 @@ body{margin:0;background:var(--ink);color:#fff8f4;font-family:Georgia,'Times New
  filter:blur(48px);animation:nebula 25s ease-in-out infinite alternate}
 @keyframes nebula{to{transform:translate(3%,-2%) scale(1.12)}}
 .progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,#ff9fc6,#ffe4a7,#a4e7ff);z-index:20}
-nav{position:absolute;z-index:3;top:0;left:0;width:100%;padding:25px 6%;display:flex;justify-content:space-between;align-items:center;font:10px Arial,sans-serif;letter-spacing:3px;color:#d9d4e7}
+nav{position:absolute;z-index:3;top:env(safe-area-inset-top,0px);left:0;width:100%;padding:25px 6%;display:flex;justify-content:space-between;align-items:center;font:10px Arial,sans-serif;letter-spacing:3px;color:#d9d4e7}
 nav strong{font-weight:normal;color:var(--gold)}
 section{min-height:100vh;position:relative;padding:110px 7%;display:grid;place-items:center}
 .hero{overflow:hidden;isolation:isolate}
@@ -46,16 +46,17 @@ h1 span{display:block;color:var(--pink);font-style:italic;text-shadow:0 0 35px #
 .saturn:after{content:"";position:absolute;left:-13px;top:8px;width:52px;height:12px;border:3px solid #e8d6a8;border-left-color:#a68b65;border-right-color:#e8d6a8;border-radius:50%;transform:rotate(-18deg);opacity:.85}
 .uranus{width:21px;height:21px;background:radial-gradient(circle at 30% 25%,#d8ffff,#64c9d3 70%)}
 .neptune{width:20px;height:20px;background:radial-gradient(circle at 30% 25%,#b5c9ff,#3156b5 70%)}
-.planet-label{position:absolute;left:50%;top:50%;font:8px Arial,sans-serif;letter-spacing:1px;color:#ffffff90;transform:translate(-50%,-50%)}
+.joke{font:italic 13px/1.7 Arial,sans-serif;color:var(--ice);margin:34px auto 0;max-width:520px;position:relative;z-index:3}
 .panel{width:min(900px,100%);text-align:center;margin:auto}
 .overline{font:10px Arial,sans-serif;letter-spacing:5px;color:var(--gold);text-transform:uppercase}
 h2{font-size:clamp(38px,7vw,76px);font-weight:normal;line-height:1.05;margin:20px 0 25px}
 h2 em{color:var(--pink);font-weight:normal}
 .copy{font:clamp(15px,2vw,18px)/2 Arial,sans-serif;color:#d2cada;max-width:720px;margin:0 auto}
-.glass{margin:45px auto 0;padding:clamp(28px,6vw,58px);max-width:780px;border:1px solid #ffffff20;border-radius:28px;background:linear-gradient(135deg,#ffffff13,#ffffff04);box-shadow:0 25px 100px #0009,inset 0 1px #ffffff20;backdrop-filter:blur(15px);transform-style:preserve-3d;transition:transform .2s}
+.glass{margin:45px auto 0;padding:clamp(28px,6vw,58px);max-width:780px;border:1px solid #ffffff20;border-radius:28px;background:linear-gradient(135deg,#ffffff13,#ffffff04);box-shadow:0 25px 100px #0009,inset 0 1px #ffffff20;backdrop-filter:blur(15px);transition:transform .2s}
 .heart{font-size:42px;filter:drop-shadow(0 0 18px #ff8dbb88)}
 .glass p{font-size:clamp(18px,3vw,24px);line-height:1.8;color:#fff0f5}
 .glass .quote{color:var(--gold);font-style:italic}
+.glass .yash{font:italic 15px/1.8 Arial,sans-serif;color:var(--ice)}
 .rule{height:1px;width:80px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:28px auto}
 .constellation{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:45px;text-align:left}
 .star-card{border:1px solid #ffffff1c;border-radius:20px;padding:27px;background:linear-gradient(145deg,#ffffff10,#ffffff04);transition:.35s;min-height:185px}
@@ -65,25 +66,27 @@ h2 em{color:var(--pink);font-weight:normal}
 .star-card p{font:13px/1.8 Arial,sans-serif;color:#cfc5d5;margin:0}
 .final{min-height:90vh}
 .signature{font-size:clamp(34px,7vw,68px);font-style:italic;color:var(--pink);margin:28px 0}
+.wishbox{font:italic 16px/1.7 Arial,sans-serif;color:var(--ice);min-height:56px;margin:22px auto 0;max-width:560px}
 #secret{max-height:0;opacity:0;overflow:hidden;transition:max-height 1s,opacity 1s}
-#secret.open{max-height:260px;opacity:1}
+#secret.open{max-height:360px;opacity:1}
 #secret p{font-size:20px;line-height:1.8;color:var(--gold);font-style:italic}
+.btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 .reveal{opacity:0;transform:translateY(40px);transition:opacity 1s,transform 1s}
 .reveal.visible{opacity:1;transform:none}
-footer{text-align:center;padding:28px;font:9px Arial,sans-serif;letter-spacing:3px;color:#857c98;border-top:1px solid #ffffff12}
+footer{text-align:center;padding:28px 28px calc(28px + env(safe-area-inset-bottom,0px));font:9px Arial,sans-serif;letter-spacing:3px;color:#857c98;border-top:1px solid #ffffff12}
 @media(max-width:650px){nav{padding:20px 6%;font-size:8px}.solar-system{margin:0 auto -30px;width:88vw;height:88vw}.constellation{grid-template-columns:1fr}.star-card{min-height:auto}section{padding:95px 7%;min-height:90vh}h1{letter-spacing:-2px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
 <canvas id="space"></canvas><div class="nebula"></div><div class="progress" id="progress"></div>
-<nav><strong>✦ A MESSAGE ACROSS THE UNIVERSE</strong><span>FOR DHANANJAYA</span></nav>
+<nav><strong>✦ A MESSAGE ACROSS THE UNIVERSE</strong><span>FROM YASH · FOR NOOR</span></nav>
 
 <section class="hero" id="top">
  <div class="hero-content">
-  <div class="kicker">Some friendships are written in the stars</div>
-  <h1>Thank You,<span>Dhananjaya.</span></h1>
-  <p class="hero-copy">Across a universe full of stars, some people shine a little brighter. This little universe is dedicated to you, my friend.</p>
+  <div class="kicker">Moradabad to the Milky Way ✨</div>
+  <h1>Hey,<span>Noor.</span></h1>
+  <p class="hero-copy">Noor means “light”. So technically you’re already a star, and I’m just a guy with a laptop. This little universe is made for you.</p>
   <div class="solar-system" aria-label="Animated solar system with the Sun and eight planets">
    <div class="sun"></div>
    <div class="orbit o1"><i class="planet mercury"></i></div>
@@ -95,47 +98,59 @@ footer{text-align:center;padding:28px;font:9px Arial,sans-serif;letter-spacing:3
    <div class="orbit o7"><i class="planet uranus"></i></div>
    <div class="orbit o8"><i class="planet neptune"></i></div>
   </div>
+  <p class="joke">Yash’s note: Pluto isn’t invited. Don’t tell it, it gets emotional. 🪐</p>
   <button class="scroll-btn" onclick="document.getElementById('message').scrollIntoView({behavior:'smooth'})">TRAVEL THROUGH MY MESSAGE &nbsp; ↓</button>
  </div>
 </section>
 
 <section id="message"><div class="panel reveal">
- <div class="overline">A message from the heart</div>
- <h2>My gratitude is<br><em>bigger than the universe.</em></h2>
- <p class="copy">Dhananjaya, a simple “thank you” didn't feel enough. So I wanted to make something a little more special to show how much your help means to me.</p>
+ <div class="overline">A message from Yash</div>
+ <h2>You’re brighter than<br><em>every star up there.</em></h2>
+ <p class="copy">Noor, I wanted to make something special for someone who looks at the night sky and actually sees a whole universe. So I built you one.</p>
  <div class="glass" id="tilt">
-  <div class="heart">❤️</div><div class="rule"></div>
-  <p>Thank you from the bottom of my heart for completing my Coursera certificate.</p>
-  <p>Your time, effort, and willingness to help me mean more than I can put into words. You made something important easier for me, and I genuinely appreciate it.</p>
-  <p class="quote">“The universe is vast, but genuine friendship is one of its rarest treasures.”</p>
+  <div class="heart">🌌</div><div class="rule"></div>
+  <p>The universe is about 93 billion light-years wide, and somehow I still ended up with a friend this awesome.</p>
+  <p class="quote">“We are all made of star stuff, but some of us are made of extra shine.”</p>
+  <p class="yash">I asked the universe for a gift idea. It said, “Bro, I’m 93 billion light-years wide, figure it out yourself.” So I made a web page. You’re welcome. 😎</p>
  </div>
 </div></section>
 
 <section><div class="panel reveal">
- <div class="overline">A few things I will always value</div>
- <h2>You're one of<br><em>the good ones.</em></h2>
+ <div class="overline">Yash’s totally scientific facts</div>
+ <h2>Verified by<br><em>absolutely nobody.</em></h2>
  <div class="constellation">
-  <div class="star-card"><div class="symbol">✧</div><b>YOUR TIME</b><p>You shared your time to help me. I know time is precious, and I never take that for granted.</p></div>
-  <div class="star-card"><div class="symbol">✦</div><b>YOUR SUPPORT</b><p>You helped me move one step forward. That support means more than the certificate itself.</p></div>
-  <div class="star-card"><div class="symbol">☾</div><b>OUR FRIENDSHIP</b><p>I'm grateful to have someone like you as a friend in this journey called life.</p></div>
+  <div class="star-card"><div class="symbol">✧</div><b>THE BRASS CITY</b><p>Moradabad is famous for brass, but even Pital Nagri has to admit you out-shine all of it. Fact. I checked. With my feelings.</p></div>
+  <div class="star-card"><div class="symbol">✦</div><b>NASA CALLED</b><p>They said they have no openings right now, but you’re welcome to keep staring at the sky and judging their photos.</p></div>
+  <div class="star-card"><div class="symbol">☾</div><b>ROCKET UPDATE</b><p>I tried building a rocket to impress you. It’s currently a Chrome tab. Mission status: still loading.</p></div>
  </div>
 </div></section>
 
 <section class="final"><div class="panel reveal">
  <div class="overline">At the end of this little journey</div>
- <h2>Some stars never<br><em>stop shining.</em></h2>
- <p class="copy">This certificate will be part of my learning journey. But your kindness will be part of a memory I carry with me. Thank you for being there, bro.</p>
- <div class="signature">You're the best, Dhananjaya! ❤️</div>
- <button class="action" onclick="document.getElementById('secret').classList.toggle('open')">UNLOCK ONE LAST MESSAGE ✦</button>
- <div id="secret"><div class="rule"></div><p>No matter where life takes us, I'll always be thankful for your friendship. Keep shining, keep growing, and never change that good heart of yours. 🤝❤️</p></div>
+ <h2>Keep looking up,<br><em>Noor.</em></h2>
+ <p class="copy">Whenever you see a shooting star, remember someone in Yash’s universe thinks you’re the real one worth wishing on. Go on, try it.</p>
+ <div class="signature">Stay shining, Noor! ✨</div>
+ <div class="btns">
+  <button class="action" onclick="wish()">MAKE A WISH 🌠</button>
+  <button class="action" onclick="document.getElementById('secret').classList.toggle('open')">UNLOCK ONE LAST MESSAGE ✦</button>
+ </div>
+ <div class="wishbox" id="wishbox"></div>
+ <div id="secret"><div class="rule"></div><p>No matter how far the stars are, good friends feel close. Keep dreaming big, keep chasing the sky, and never lose that sparkle. P.S. If aliens ever land in Moradabad, please introduce me first. 👽 — Yash</p></div>
 </div></section>
-<footer>MADE WITH GRATITUDE • ONE FRIEND TO ANOTHER • ❤️</footer>
+<footer>MADE WITH LOVE FOR SPACE • FROM YASH TO NOOR • ✨</footer>
 
 <script>
-const c=document.getElementById('space'),x=c.getContext('2d');let W,H,stars=[],dust=[];
-function size(){W=c.width=innerWidth*devicePixelRatio;H=c.height=innerHeight*devicePixelRatio;stars=Array.from({length:Math.min(380,Math.floor(innerWidth*.45))},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.5+.2,a:Math.random(),v:Math.random()*.012+.002,tw:Math.random()*6.28}));dust=Array.from({length:90},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.2+.2,v:Math.random()*.25+.05}))}
-function paint(){x.clearRect(0,0,W,H);for(const s of stars){s.a+=s.v;if(s.a>1||s.a<.12)s.v*=-1;x.beginPath();x.arc(s.x,s.y,s.r*devicePixelRatio,0,Math.PI*2);x.fillStyle=`rgba(232,226,255,${s.a})`;x.fill()}for(const d of dust){d.y+=d.v*devicePixelRatio;if(d.y>H){d.y=0;d.x=Math.random()*W}x.fillStyle='rgba(170,190,255,.28)';x.fillRect(d.x,d.y,d.r,d.r)}requestAnimationFrame(paint)}
+const c=document.getElementById('space'),x=c.getContext('2d');let W,H,stars=[],dust=[],shooters=[];
+function size(){W=c.width=innerWidth*devicePixelRatio;H=c.height=innerHeight*devicePixelRatio;stars=Array.from({length:Math.min(380,Math.floor(innerWidth*.45))},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.5+.2,a:Math.random(),v:Math.random()*.012+.002}));dust=Array.from({length:90},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.2+.2,v:Math.random()*.25+.05}))}
+function shoot(){const d=devicePixelRatio;shooters.push({x:Math.random()*W*.7,y:Math.random()*H*.35,vx:(9+Math.random()*5)*d,vy:(4+Math.random()*3)*d,life:1})}
+function paint(){x.clearRect(0,0,W,H);for(const s of stars){s.a+=s.v;if(s.a>1||s.a<.12)s.v*=-1;x.beginPath();x.arc(s.x,s.y,s.r*devicePixelRatio,0,Math.PI*2);x.fillStyle=`rgba(232,226,255,${s.a})`;x.fill()}
+for(const d of dust){d.y+=d.v*devicePixelRatio;if(d.y>H){d.y=0;d.x=Math.random()*W}x.fillStyle='rgba(170,190,255,.28)';x.fillRect(d.x,d.y,d.r,d.r)}
+for(const s of shooters){s.x+=s.vx;s.y+=s.vy;s.life-=.012;const g=x.createLinearGradient(s.x,s.y,s.x-s.vx*9,s.y-s.vy*9);g.addColorStop(0,`rgba(255,240,200,${Math.max(s.life,0)})`);g.addColorStop(1,'rgba(255,240,200,0)');x.strokeStyle=g;x.lineWidth=2*devicePixelRatio;x.beginPath();x.moveTo(s.x,s.y);x.lineTo(s.x-s.vx*9,s.y-s.vy*9);x.stroke()}
+shooters=shooters.filter(s=>s.life>0);requestAnimationFrame(paint)}
 size();paint();addEventListener('resize',size);
+setInterval(()=>{if(Math.random()<.5)shoot()},4500);
+const wishes=["Wish granted: unlimited chai and zero Monday mornings. ☕","The universe says: yes, but first drink water. 💧","Wish received! Processing… estimated time: 4.6 billion years. ⏳","A star just whispered: “Noor is the main character.” 🌟","Wish sent to NASA. They replied: “new phone, who dis?” 📡","Granted! You will find the best snacks tonight. 🍿"];
+let wi=0;function wish(){for(let i=0;i<3;i++)setTimeout(shoot,i*250);document.getElementById('wishbox').textContent=wishes[wi++%wishes.length]}
 const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.14});document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
 addEventListener('scroll',()=>{let m=document.documentElement.scrollHeight-innerHeight;document.getElementById('progress').style.width=(scrollY/m*100)+'%'});
 const card=document.getElementById('tilt');if(matchMedia('(hover:hover)').matches){card.addEventListener('mousemove',e=>{let r=card.getBoundingClientRect(),a=(e.clientX-r.left)/r.width-.5,b=(e.clientY-r.top)/r.height-.5;card.style.transform=`perspective(1000px) rotateX(${-b*5}deg) rotateY(${a*5}deg)`});card.addEventListener('mouseleave',()=>card.style.transform='')}

@@ -2,146 +2,143 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Hello, Shweta</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300&family=Outfit:wght@300;400&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#03030c">
+<title>Across the Universe — For Dhananjaya</title>
 <style>
-:root{--ink:#06081a;--moon:#f3ecdc;--gold:#e9b872;--rose:#e58a9b;--mist:#9aa3c7}
-*{box-sizing:border-box;margin:0}
-html,body{height:100%;background:var(--ink);color:var(--moon);overflow:hidden;font-family:'Outfit',system-ui,sans-serif;font-weight:300}
-.glow{position:fixed;inset:0;background:
- radial-gradient(60% 50% at 20% 25%,rgba(229,138,155,.16),transparent 70%),
- radial-gradient(55% 50% at 80% 75%,rgba(233,184,114,.14),transparent 70%),
- radial-gradient(70% 60% at 50% 50%,rgba(60,70,160,.18),transparent 75%);animation:breathe 14s ease-in-out infinite alternate}
-@keyframes breathe{to{transform:scale(1.15) rotate(3deg)}}
-canvas{position:fixed;inset:0;width:100%;height:100%}
-.stage{position:fixed;inset:0;display:grid;place-items:center;padding:24px;perspective:900px}
-.scene{position:absolute;max-width:640px;text-align:center;padding:0 8px;opacity:0;pointer-events:none;
- transform:translateZ(-300px) scale(.9);filter:blur(10px);transition:all 1.6s cubic-bezier(.2,.7,.2,1)}
-.scene.on{opacity:1;pointer-events:auto;transform:translateZ(0) scale(1);filter:none}
-.scene.out{opacity:0;transform:translateZ(260px) scale(1.12);filter:blur(12px)}
-h1,h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;line-height:1.08}
-h1{font-size:clamp(3rem,13vw,7rem);letter-spacing:.02em}
-h2{font-size:clamp(2rem,7vw,3.6rem)}
-h1 span{display:inline-block;opacity:0;transform:translateY(40px) rotateX(-70deg);}
-.scene.on h1 span{animation:rise 1.4s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i)*.09s + .5s)}
-@keyframes rise{to{opacity:1;transform:none}}
-p{margin-top:1.1rem;font-size:clamp(1rem,3.8vw,1.2rem);line-height:1.7;color:var(--mist)}
-em{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;color:var(--gold);font-size:1.15em}
-.soft{color:var(--rose)}
-.card{margin:1.6rem auto 0;max-width:420px;padding:1.6rem 1.4rem;border-radius:22px;
- background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.02));
- border:1px solid rgba(243,236,220,.16);backdrop-filter:blur(8px);transform-style:preserve-3d;transition:transform .2s;
- box-shadow:0 30px 80px rgba(0,0,0,.5)}
-.card p{margin:0;color:var(--moon)}
-.btn{margin-top:1.2rem;display:inline-block;font:inherit;color:var(--ink);background:var(--gold);border:0;border-radius:99px;padding:.8rem 1.6rem;cursor:pointer;transform:translateZ(40px)}
-.btn:focus-visible,.dot:focus-visible{outline:2px solid var(--moon);outline-offset:3px}
-#reply{margin-top:.9rem;opacity:0;max-height:0;overflow:hidden;transition:all 1s}
-#reply.show{opacity:1;max-height:200px}
-nav{position:fixed;bottom:max(22px,env(safe-area-inset-bottom));left:0;right:0;display:flex;justify-content:center;gap:12px}
-.dot{width:9px;height:9px;border-radius:50%;border:0;background:rgba(243,236,220,.25);cursor:pointer;padding:0;transition:.6s}
-.dot.on{background:var(--gold);transform:scale(1.5)}
-.hint{position:fixed;top:max(18px,env(safe-area-inset-top));width:100%;text-align:center;font-size:.8rem;color:var(--mist);opacity:.7}
-@media (prefers-reduced-motion:reduce){.glow{animation:none}.scene{transition:opacity 1s}.scene.on h1 span{animation-duration:.01s}}
+:root{--pink:#ffabc8;--gold:#ffe0a3;--ice:#b9e7ff;--ink:#03030c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:#fff8f4;font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+#space{position:fixed;inset:0;width:100%;height:100%;z-index:-5}
+.nebula{position:fixed;inset:-20%;z-index:-4;pointer-events:none;background:
+ radial-gradient(ellipse at 18% 25%,#713a9a33,transparent 34%),
+ radial-gradient(ellipse at 80% 38%,#1d75a333,transparent 32%),
+ radial-gradient(ellipse at 55% 90%,#b13f7730,transparent 38%);
+ filter:blur(48px);animation:nebula 25s ease-in-out infinite alternate}
+@keyframes nebula{to{transform:translate(3%,-2%) scale(1.12)}}
+.progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,#ff9fc6,#ffe4a7,#a4e7ff);z-index:20}
+nav{position:absolute;z-index:3;top:0;left:0;width:100%;padding:25px 6%;display:flex;justify-content:space-between;align-items:center;font:10px Arial,sans-serif;letter-spacing:3px;color:#d9d4e7}
+nav strong{font-weight:normal;color:var(--gold)}
+section{min-height:100vh;position:relative;padding:110px 7%;display:grid;place-items:center}
+.hero{overflow:hidden;isolation:isolate}
+.hero-content{position:relative;z-index:2;text-align:center;width:min(100%,900px);padding-top:45px}
+.kicker{font:10px Arial,sans-serif;letter-spacing:6px;text-transform:uppercase;color:var(--gold)}
+h1{font-size:clamp(52px,10vw,120px);line-height:.94;font-weight:normal;letter-spacing:-4px;margin:22px 0}
+h1 span{display:block;color:var(--pink);font-style:italic;text-shadow:0 0 35px #ff9fc655}
+.hero-copy{font:14px/1.9 Arial,sans-serif;color:#d0c9dd;max-width:560px;margin:20px auto 28px}
+.scroll-btn,.action{border:1px solid #ffe0a366;border-radius:50px;padding:15px 24px;background:#ffffff0b;color:#fff;font:10px Arial,sans-serif;letter-spacing:3px;cursor:pointer;transition:.3s}
+.scroll-btn:hover,.action:hover{background:#ffabc81c;box-shadow:0 0 35px #ffabc833;transform:translateY(-3px)}
+.solar-system{position:relative;width:min(84vw,660px);height:min(84vw,660px);max-height:660px;max-width:660px;margin:-20px auto -100px;perspective:1000px;transform-style:preserve-3d}
+.sun{position:absolute;width:15%;height:15%;left:42.5%;top:42.5%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fffbd1 0 5%,#fff1a2 13%,#ff9b35 42%,#e94b23 72%,#7b1d31 100%);box-shadow:0 0 25px #ffb33b,0 0 70px #ff8b2c99,0 0 150px #ff6d2870;animation:sunPulse 4s ease-in-out infinite}
+.sun:after{content:"";position:absolute;inset:-25%;border-radius:50%;border:1px solid #ffc66a66;box-shadow:0 0 25px #ffae4544}
+@keyframes sunPulse{50%{box-shadow:0 0 35px #ffb33b,0 0 100px #ff8b2ccc,0 0 180px #ff6d2888}}
+.orbit{position:absolute;left:50%;top:50%;border:1px solid #d7d9ff28;border-radius:50%;transform:translate(-50%,-50%) rotateX(68deg);transform-style:preserve-3d}
+.orbit .planet{position:absolute;left:50%;top:0;border-radius:50%;transform:translate(-50%,-50%) rotateX(-68deg);box-shadow:inset -7px -5px 12px #0009,0 0 14px #ffffff22}
+.o1{width:24%;height:24%;animation:orbit 8s linear infinite}.o2{width:35%;height:35%;animation:orbit 13s linear infinite}.o3{width:47%;height:47%;animation:orbit 19s linear infinite}.o4{width:59%;height:59%;animation:orbit 27s linear infinite}.o5{width:73%;height:73%;animation:orbit 42s linear infinite}.o6{width:88%;height:88%;animation:orbit 56s linear infinite}.o7{width:103%;height:103%;animation:orbit 72s linear infinite}.o8{width:118%;height:118%;animation:orbit 90s linear infinite}
+@keyframes orbit{to{transform:translate(-50%,-50%) rotateX(68deg) rotateZ(360deg)}}
+.mercury{width:9px;height:9px;background:radial-gradient(circle at 30% 25%,#e5d5bd,#6f625e 70%)}
+.venus{width:14px;height:14px;background:radial-gradient(circle at 30% 25%,#fff0bc,#c78345 70%)}
+.earth{width:17px;height:17px;background:radial-gradient(circle at 35% 30%,#c4f4ff,#237dc8 38%,#15513e 60%,#071c3c 80%);box-shadow:0 0 18px #4dbfff88!important}
+.mars{width:13px;height:13px;background:radial-gradient(circle at 30% 25%,#ffc19a,#b84c35 70%)}
+.jupiter{width:31px;height:31px;background:repeating-linear-gradient(0deg,#b77a52 0 4px,#e7c69d 4px 8px,#9b573d 8px 11px)}
+.saturn{width:27px;height:27px;background:repeating-linear-gradient(0deg,#d9c08a 0 5px,#aa8a5c 5px 8px)}
+.saturn:after{content:"";position:absolute;left:-13px;top:8px;width:52px;height:12px;border:3px solid #e8d6a8;border-left-color:#a68b65;border-right-color:#e8d6a8;border-radius:50%;transform:rotate(-18deg);opacity:.85}
+.uranus{width:21px;height:21px;background:radial-gradient(circle at 30% 25%,#d8ffff,#64c9d3 70%)}
+.neptune{width:20px;height:20px;background:radial-gradient(circle at 30% 25%,#b5c9ff,#3156b5 70%)}
+.planet-label{position:absolute;left:50%;top:50%;font:8px Arial,sans-serif;letter-spacing:1px;color:#ffffff90;transform:translate(-50%,-50%)}
+.panel{width:min(900px,100%);text-align:center;margin:auto}
+.overline{font:10px Arial,sans-serif;letter-spacing:5px;color:var(--gold);text-transform:uppercase}
+h2{font-size:clamp(38px,7vw,76px);font-weight:normal;line-height:1.05;margin:20px 0 25px}
+h2 em{color:var(--pink);font-weight:normal}
+.copy{font:clamp(15px,2vw,18px)/2 Arial,sans-serif;color:#d2cada;max-width:720px;margin:0 auto}
+.glass{margin:45px auto 0;padding:clamp(28px,6vw,58px);max-width:780px;border:1px solid #ffffff20;border-radius:28px;background:linear-gradient(135deg,#ffffff13,#ffffff04);box-shadow:0 25px 100px #0009,inset 0 1px #ffffff20;backdrop-filter:blur(15px);transform-style:preserve-3d;transition:transform .2s}
+.heart{font-size:42px;filter:drop-shadow(0 0 18px #ff8dbb88)}
+.glass p{font-size:clamp(18px,3vw,24px);line-height:1.8;color:#fff0f5}
+.glass .quote{color:var(--gold);font-style:italic}
+.rule{height:1px;width:80px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:28px auto}
+.constellation{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:45px;text-align:left}
+.star-card{border:1px solid #ffffff1c;border-radius:20px;padding:27px;background:linear-gradient(145deg,#ffffff10,#ffffff04);transition:.35s;min-height:185px}
+.star-card:hover{transform:translateY(-8px);border-color:#ffabc877;box-shadow:0 20px 50px #0008}
+.star-card .symbol{font-size:26px;color:var(--gold)}
+.star-card b{display:block;margin:14px 0 12px;font:10px Arial,sans-serif;letter-spacing:2px;color:var(--pink)}
+.star-card p{font:13px/1.8 Arial,sans-serif;color:#cfc5d5;margin:0}
+.final{min-height:90vh}
+.signature{font-size:clamp(34px,7vw,68px);font-style:italic;color:var(--pink);margin:28px 0}
+#secret{max-height:0;opacity:0;overflow:hidden;transition:max-height 1s,opacity 1s}
+#secret.open{max-height:260px;opacity:1}
+#secret p{font-size:20px;line-height:1.8;color:var(--gold);font-style:italic}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 1s,transform 1s}
+.reveal.visible{opacity:1;transform:none}
+footer{text-align:center;padding:28px;font:9px Arial,sans-serif;letter-spacing:3px;color:#857c98;border-top:1px solid #ffffff12}
+@media(max-width:650px){nav{padding:20px 6%;font-size:8px}.solar-system{margin:0 auto -30px;width:88vw;height:88vw}.constellation{grid-template-columns:1fr}.star-card{min-height:auto}section{padding:95px 7%;min-height:90vh}h1{letter-spacing:-2px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="glow"></div>
-<canvas id="sky" aria-hidden="true"></canvas>
-<div class="hint">tap anywhere to move on</div>
+<canvas id="space"></canvas><div class="nebula"></div><div class="progress" id="progress"></div>
+<nav><strong>✦ A MESSAGE ACROSS THE UNIVERSE</strong><span>FOR DHANANJAYA</span></nav>
 
-<main class="stage" id="stage">
- <section class="scene">
-  <h1 aria-label="Hello, Shweta"><span style="--i:0">H</span><span style="--i:1">e</span><span style="--i:2">l</span><span style="--i:3">l</span><span style="--i:4">o</span><br><span style="--i:6">S</span><span style="--i:7">h</span><span style="--i:8">w</span><span style="--i:9">e</span><span style="--i:10">t</span><span style="--i:11">a</span></h1>
-  <p>This page was made only for you.<br>Give it a minute &mdash; it's a slow, quiet one.</p>
- </section>
-
- <section class="scene">
-  <h2>Shweta Kumari.</h2>
-  <p>From <em>Bihar</em>, where Patna has been a city of scholars for more than two thousand years. Studying BCA at <em>Patna College</em> &mdash; writing the logic that tomorrow will run on.</p>
- </section>
-
- <section class="scene">
-  <h2>And this is me.</h2>
-  <p>I'm <em>Yashavanth</em>, an engineering student from <em>Karnataka</em>. Different states, different languages, different mornings &mdash; and still, two students who like building things out of code.</p>
- </section>
-
- <section class="scene">
-  <h2>Before anything else.</h2>
-  <p>This is only a hello. <span class="soft">No pressure, no expectations, no obligation to reply.</span> You can close this tab at any moment and nothing changes. Your comfort matters more than my message.</p>
- </section>
-
- <section class="scene">
-  <h2>If you feel like it&hellip;</h2>
-  <div class="card" id="card">
-   <p>Tell me one thing you love about Patna, and one thing you're building in your BCA. I'd genuinely like to know.</p>
-   <button class="btn" id="yes">Maybe I will</button>
-   <p id="reply">That's kind of you. And if you don't, that's completely okay too. Have a lovely day, Shweta.<br><br>&mdash; Yashavanth</p>
+<section class="hero" id="top">
+ <div class="hero-content">
+  <div class="kicker">Some friendships are written in the stars</div>
+  <h1>Thank You,<span>Dhananjaya.</span></h1>
+  <p class="hero-copy">Across a universe full of stars, some people shine a little brighter. This little universe is dedicated to you, my friend.</p>
+  <div class="solar-system" aria-label="Animated solar system with the Sun and eight planets">
+   <div class="sun"></div>
+   <div class="orbit o1"><i class="planet mercury"></i></div>
+   <div class="orbit o2"><i class="planet venus"></i></div>
+   <div class="orbit o3"><i class="planet earth"></i></div>
+   <div class="orbit o4"><i class="planet mars"></i></div>
+   <div class="orbit o5"><i class="planet jupiter"></i></div>
+   <div class="orbit o6"><i class="planet saturn"></i></div>
+   <div class="orbit o7"><i class="planet uranus"></i></div>
+   <div class="orbit o8"><i class="planet neptune"></i></div>
   </div>
- </section>
-</main>
+  <button class="scroll-btn" onclick="document.getElementById('message').scrollIntoView({behavior:'smooth'})">TRAVEL THROUGH MY MESSAGE &nbsp; ↓</button>
+ </div>
+</section>
 
-<nav id="dots"></nav>
+<section id="message"><div class="panel reveal">
+ <div class="overline">A message from the heart</div>
+ <h2>My gratitude is<br><em>bigger than the universe.</em></h2>
+ <p class="copy">Dhananjaya, a simple “thank you” didn't feel enough. So I wanted to make something a little more special to show how much your help means to me.</p>
+ <div class="glass" id="tilt">
+  <div class="heart">❤️</div><div class="rule"></div>
+  <p>Thank you from the bottom of my heart for completing my Coursera certificate.</p>
+  <p>Your time, effort, and willingness to help me mean more than I can put into words. You made something important easier for me, and I genuinely appreciate it.</p>
+  <p class="quote">“The universe is vast, but genuine friendship is one of its rarest treasures.”</p>
+ </div>
+</div></section>
+
+<section><div class="panel reveal">
+ <div class="overline">A few things I will always value</div>
+ <h2>You're one of<br><em>the good ones.</em></h2>
+ <div class="constellation">
+  <div class="star-card"><div class="symbol">✧</div><b>YOUR TIME</b><p>You shared your time to help me. I know time is precious, and I never take that for granted.</p></div>
+  <div class="star-card"><div class="symbol">✦</div><b>YOUR SUPPORT</b><p>You helped me move one step forward. That support means more than the certificate itself.</p></div>
+  <div class="star-card"><div class="symbol">☾</div><b>OUR FRIENDSHIP</b><p>I'm grateful to have someone like you as a friend in this journey called life.</p></div>
+ </div>
+</div></section>
+
+<section class="final"><div class="panel reveal">
+ <div class="overline">At the end of this little journey</div>
+ <h2>Some stars never<br><em>stop shining.</em></h2>
+ <p class="copy">This certificate will be part of my learning journey. But your kindness will be part of a memory I carry with me. Thank you for being there, bro.</p>
+ <div class="signature">You're the best, Dhananjaya! ❤️</div>
+ <button class="action" onclick="document.getElementById('secret').classList.toggle('open')">UNLOCK ONE LAST MESSAGE ✦</button>
+ <div id="secret"><div class="rule"></div><p>No matter where life takes us, I'll always be thankful for your friendship. Keep shining, keep growing, and never change that good heart of yours. 🤝❤️</p></div>
+</div></section>
+<footer>MADE WITH GRATITUDE • ONE FRIEND TO ANOTHER • ❤️</footer>
 
 <script>
-(function(){
- /* ---------- endless 3D starfield (fly-through) ---------- */
- var c=document.getElementById('sky'),x=c.getContext('2d'),W,H,D=Math.min(window.devicePixelRatio||1,2);
- var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- var N=420,S=[],speed=reduce?.4:2.2,tx=0,ty=0,cx=0,cy=0,hues=[40,340,220,45];
- function size(){W=c.width=innerWidth*D;H=c.height=innerHeight*D}
- function star(z){return{x:(Math.random()-.5)*3000,y:(Math.random()-.5)*3000,z:z||Math.random()*1500+1,h:hues[Math.random()*4|0]}}
- size();addEventListener('resize',size);
- for(var i=0;i<N;i++)S.push(star());
- function move(e){var p=e.touches?e.touches[0]:e;tx=(p.clientX/innerWidth-.5)*2;ty=(p.clientY/innerHeight-.5)*2}
- addEventListener('mousemove',move);addEventListener('touchmove',move,{passive:true});
- addEventListener('deviceorientation',function(e){if(e.gamma!=null){tx=Math.max(-1,Math.min(1,e.gamma/30));ty=Math.max(-1,Math.min(1,(e.beta-45)/30))}});
- function frame(){
-  x.fillStyle='rgba(6,8,26,.32)';x.fillRect(0,0,W,H);
-  cx+=(tx-cx)*.04;cy+=(ty-cy)*.04;
-  var f=Math.min(W,H)*.9;
-  for(var i=0;i<N;i++){
-   var s=S[i],pz=s.z;s.z-=speed;
-   if(s.z<=1){S[i]=star(1500);continue}
-   var k=f/s.z,sx=W/2+(s.x-cx*500)*k/ (W>H?1:1.2),sy=H/2+(s.y-cy*500)*k;
-   var px=W/2+(s.x-cx*500)*f/pz,py=H/2+(s.y-cy*500)*f/pz;
-   if(sx<0||sx>W||sy<0||sy>H){S[i]=star(1500);continue}
-   var a=1-s.z/1500;x.strokeStyle='hsla('+s.h+',70%,'+(70+a*25)+'%,'+a+')';
-   x.lineWidth=(a*2.2+.3)*D;x.beginPath();x.moveTo(px,py);x.lineTo(sx,sy);x.stroke();
-  }
-  requestAnimationFrame(frame);
- }
- frame();
-
- /* ---------- endless looping scenes ---------- */
- var sc=[].slice.call(document.querySelectorAll('.scene')),dots=document.getElementById('dots'),cur=-1,timer,hold=7000;
- sc.forEach(function(_,i){var b=document.createElement('button');b.className='dot';b.setAttribute('aria-label','Scene '+(i+1));
-  b.onclick=function(e){e.stopPropagation();go(i)};dots.appendChild(b)});
- function go(n){
-  n=(n+sc.length)%sc.length;
-  if(cur>=0){var o=sc[cur];o.classList.remove('on');o.classList.add('out');setTimeout(function(){o.classList.remove('out')},1700)}
-  cur=n;sc[n].classList.add('on');
-  [].forEach.call(dots.children,function(d,j){d.classList.toggle('on',j===n)});
-  speed=reduce?.4:6;setTimeout(function(){speed=reduce?.4:2.2},900);
-  clearTimeout(timer);
-  /* last scene waits longer so she can read and decide in her own time */
-  timer=setTimeout(function(){go(cur+1)},n===sc.length-1?16000:hold);
- }
- document.getElementById('stage').addEventListener('click',function(e){
-  if(e.target.closest('.card'))return;go(cur+1)});
- go(0);
-
- /* ---------- 3D tilt card ---------- */
- var card=document.getElementById('card');
- addEventListener('pointermove',function(e){
-  var r=card.getBoundingClientRect(),dx=(e.clientX-(r.left+r.width/2))/innerWidth,dy=(e.clientY-(r.top+r.height/2))/innerHeight;
-  if(!reduce)card.style.transform='rotateY('+dx*28+'deg) rotateX('+(-dy*28)+'deg)';
- });
- document.getElementById('yes').onclick=function(){
-  document.getElementById('reply').classList.add('show');this.style.display='none';
-  clearTimeout(timer);
- };
-})();
+const c=document.getElementById('space'),x=c.getContext('2d');let W,H,stars=[],dust=[];
+function size(){W=c.width=innerWidth*devicePixelRatio;H=c.height=innerHeight*devicePixelRatio;stars=Array.from({length:Math.min(380,Math.floor(innerWidth*.45))},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.5+.2,a:Math.random(),v:Math.random()*.012+.002,tw:Math.random()*6.28}));dust=Array.from({length:90},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.2+.2,v:Math.random()*.25+.05}))}
+function paint(){x.clearRect(0,0,W,H);for(const s of stars){s.a+=s.v;if(s.a>1||s.a<.12)s.v*=-1;x.beginPath();x.arc(s.x,s.y,s.r*devicePixelRatio,0,Math.PI*2);x.fillStyle=`rgba(232,226,255,${s.a})`;x.fill()}for(const d of dust){d.y+=d.v*devicePixelRatio;if(d.y>H){d.y=0;d.x=Math.random()*W}x.fillStyle='rgba(170,190,255,.28)';x.fillRect(d.x,d.y,d.r,d.r)}requestAnimationFrame(paint)}
+size();paint();addEventListener('resize',size);
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.14});document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+addEventListener('scroll',()=>{let m=document.documentElement.scrollHeight-innerHeight;document.getElementById('progress').style.width=(scrollY/m*100)+'%'});
+const card=document.getElementById('tilt');if(matchMedia('(hover:hover)').matches){card.addEventListener('mousemove',e=>{let r=card.getBoundingClientRect(),a=(e.clientX-r.left)/r.width-.5,b=(e.clientY-r.top)/r.height-.5;card.style.transform=`perspective(1000px) rotateX(${-b*5}deg) rotateY(${a*5}deg)`});card.addEventListener('mouseleave',()=>card.style.transform='')}
 </script>
 </body>
 </html>
